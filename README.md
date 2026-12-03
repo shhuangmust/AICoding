@@ -2,7 +2,9 @@
 
 本儲存庫收錄 [shhuangmust](https://github.com/shhuangmust) 的 GitHub 公開儲存庫互動式介紹網頁，完整整理並介紹所有 19 個公開儲存庫的專案內容、代表性檔案與技術標籤。
 
-🌐 **線上瀏覽網頁（GitHub Pages）**：[https://shhuangmust.github.io/AICoding/](https://shhuangmust.github.io/AICoding/)
+🌐 **線上瀏覽網頁（GitHub Pages）**：
+- **預設深色科技版（`index.html`）**：[https://shhuangmust.github.io/AICoding/](https://shhuangmust.github.io/AICoding/)
+- **淺色極簡版（`index1.html`，採用 UI UX Pro Max 設計規範）**：[https://shhuangmust.github.io/AICoding/index1.html](https://shhuangmust.github.io/AICoding/index1.html)
 
 ---
 

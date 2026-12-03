@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>shhuangmust | GitHub 儲存庫總覽（淺色極簡版）</title>
+  <meta name="description" content="shhuangmust 的 GitHub 公開儲存庫完整介紹（淺色極簡 Swiss 風格）：涵蓋人工智慧、LLM、機器學習、電腦視覺、網頁開發與雲端運算。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #18181B;
+      --on-primary: #FFFFFF;
+      --secondary: #3F3F46;
+      --accent: #2563EB;
+      --accent-soft: #EFF6FF;
+      --accent-border: #BFDBFE;
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --bg: #FAFAFA;
+      --fg: #09090B;
+      --card: #FFFFFF;
+      --muted: #F1F5F9;
+      --muted-fg: #475569;
+      --border: #E4E4E7;
+      --ring: #2563EB;
+      --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
+      --shadow-md: 0 10px 28px -10px rgba(9, 9, 11, 0.1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "IBM Plex Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--fg);
+      line-height: 1.65;
+      min-height: 100vh;
+      background-image:
+        linear-gradient(to right, rgba(24, 24, 27, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(24, 24, 27, 0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button, a, input, select {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ring);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 250, 250, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary);
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .brand-badge {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      background: var(--muted);
+      border-color: #D4D4D8;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: #27272A;
+      border-color: #27272A;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .btn-accent:hover {
+      background: #1D4ED8;
+      border-color: #1D4ED8;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 48px 0 32px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 16px;
+    }
+
+    .hero-avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .kicker {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-desc {
+      color: var(--muted-fg);
+      font-size: 0.98rem;
+      margin-bottom: 22px;
+      max-width: 640px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-box {
+      padding: 16px 18px;
+      border-radius: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .stat-value {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.15;
+    }
+
+    .stat-label {
+      font-size: 0.82rem;
+      color: var(--muted-fg);
+      margin-top: 4px;
+    }
+
+    /* Controls */
+    .controls {
+      margin: 20px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .controls-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1 1 320px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 11px 16px 11px 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 0.92rem;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .search-box input::placeholder {
+      color: #94A3B8;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted-fg);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .sort-select {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted-fg);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--muted);
+      color: var(--fg);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+      font-weight: 600;
+    }
+
+    .result-info {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--muted-fg);
+    }
+
+    /* Repo Grid */
+    .repo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 18px;
+      padding-bottom: 64px;
+    }
+
+    .repo-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .repo-card:hover {
+      transform: translateY(-2px);
+      border-color: #CBD5E1;
+      box-shadow: var(--shadow-md);
+    }
+
+    .repo-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .repo-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .repo-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+      flex-shrink: 0;
+    }
+
+    .repo-name {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 1.06rem;
+      font-weight: 700;
+      color: var(--primary);
+      word-break: break-word;
+    }
+
+    .repo-name:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .category-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--muted);
+      color: var(--secondary);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .repo-summary {
+      color: var(--muted-fg);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .repo-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.73rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--secondary);
+      border: 1px solid var(--border);
+    }
+
+    .repo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.8rem;
+      color: var(--muted-fg);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .lang-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .repo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 7px;
+    }
+
+    .btn-pages {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald-border);
+    }
+
+    .btn-pages:hover {
+      background: #D1FAE5;
+      border-color: #6EE7B7;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 9, 11, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 24px 48px -12px rgba(9, 9, 11, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 12px;
+      gap: 12px;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .modal-close:hover {
+      background: var(--muted);
+    }
+
+    .file-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .file-item {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.78rem;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--secondary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 52px 20px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px dashed #CBD5E1;
+      color: var(--muted-fg);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--card);
+      padding: 24px 0 36px;
+      text-align: center;
+      color: var(--muted-fg);
+      font-size: 0.85rem;
+    }
+
+    footer a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 860px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .repo-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <img src="https://avatars.githubusercontent.com/u/63779526?v=4" alt="shhuangmust 頭像" />
+        <span>shhuangmust</span>
+        <span class="brand-badge">Light Edition</span>
+      </a>
+      <div class="nav-actions">
+        <a class="btn" href="./index.html" title="切換至深色科技版">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          深色版
+        </a>
+        <a class="btn btn-primary" href="https://github.com/shhuangmust" target="_blank" rel="noopener noreferrer">
+          GitHub 主頁
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <div class="hero-top">
+            <img class="hero-avatar" src="https://avatars.githubusercontent.com/u/63779526?v=4" alt="shhuangmust" />
+            <div>
+              <div class="kicker">GitHub Portfolio &amp; Courseware</div>
+              <h1>shhuangmust 儲存庫總覽</h1>
+            </div>
+          </div>
+          <p class="hero-desc">
+            以高可讀性淺色極簡版型呈現 <strong>shhuangmust</strong> 的全部 GitHub 公開儲存庫，涵蓋
+            <strong>生成式 AI 與大型語言模型 (LLM)</strong>、<strong>Agentic Coding</strong>、
+            <strong>機器學習與大數據</strong>、<strong>電腦視覺 (OpenCV / Detectron2)</strong>、
+            <strong>網頁前後端 (HTML / PHP)</strong> 及 <strong>雲端版本控制教學</strong>。
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-accent" href="#repos">瀏覽全部 19 個儲存庫</a>
+            <a class="btn" href="https://github.com/shhuangmust?tab=repositories" target="_blank" rel="noopener noreferrer">
+              前往 Repositories 清單
+            </a>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-value">19</div>
+            <div class="stat-label">公開儲存庫完整收錄</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">108</div>
+            <div class="stat-label">累計 Forks 數</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">3</div>
+            <div class="stat-label">已啟用 Pages 專案</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">6</div>
+            <div class="stat-label">核心技術領域</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="repos" class="controls">
+      <div class="controls-top">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </span>
+          <input id="searchInput" type="search" placeholder="搜尋儲存庫名稱、介紹、技術關鍵字或檔案（例如：BERT、OpenCV、PHP、Docker）..." aria-label="搜尋儲存庫" />
+        </div>
+        <select id="sortSelect" class="sort-select" aria-label="排序方式">
+          <option value="updated">依最近更新排序</option>
+          <option value="forks">依 Forks 數排序</option>
+          <option value="name">依名稱 A–Z 排序</option>
+        </select>
+      </div>
+
+      <div class="filter-tabs" id="categoryTabs">
+        <button class="tab-btn active" type="button" data-category="all">全部儲存庫</button>
+        <button class="tab-btn" type="button" data-category="ai-llm">AI 與 LLM</button>
+        <button class="tab-btn" type="button" data-category="agentic">Agentic Coding &amp; 展示</button>
+        <button class="tab-btn" type="button" data-category="ml-data">機器學習與大數據</button>
+        <button class="tab-btn" type="button" data-category="cv">電腦視覺</button>
+        <button class="tab-btn" type="button" data-category="web">網頁與後端</button>
+        <button class="tab-btn" type="button" data-category="cloud-tools">雲端、Python 與教學</button>
+      </div>
+
+      <div class="result-info">
+        <span id="resultCount">顯示 19 / 19 個儲存庫</span>
+        <span>點擊「檔案結構」可檢視各儲存庫核心檔案清單</span>
+      </div>
+    </section>
+
+    <section id="repoGrid" class="repo-grid" aria-live="polite"></section>
+  </main>
+
+  <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div class="kicker" id="modalCategory">CATEGORY</div>
+          <h2 id="modalTitle" class="repo-name" style="font-size:1.3rem;"></h2>
+        </div>
+        <button id="modalClose" class="modal-close" type="button" aria-label="關閉視窗">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <p id="modalDesc" class="repo-summary"></p>
+      <div id="modalTags" class="repo-tags"></div>
+      <h3 style="font-size:0.9rem; font-weight:700; margin-top: 12px; color: var(--primary);">儲存庫根目錄核心檔案</h3>
+      <div id="modalFiles" class="file-list"></div>
+      <div class="repo-actions" style="margin-top: 20px;" id="modalActions"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>
+        由 <strong>shhuangmust</strong> GitHub 公開資料整理建置 · 部署於
+        <a href="https://github.com/shhuangmust/AICoding" target="_blank" rel="noopener noreferrer">AICoding</a>
+        GitHub Pages（<a href="./index.html">切換深色版 index.html</a>）
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const LANG_COLORS = {
+      "Jupyter Notebook": "#DA5B0B",
+      "HTML": "#e34c26",
+      "PHP": "#4F5D95",
+      "Shell": "#16a34a",
+      "Markdown / Config": "#64748b"
+    };
+
+    const CATEGORY_ICONS = {
+      "ai-llm": `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>`,
+      "agentic": `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>`,
+      "ml-data": `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>`,
+      "cv": `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>`,
+      "web": `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
+      "cloud-tools": `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`
+    };
+
+    const REPOS = [
+      {
+        name: "AI",
+        category: "ai-llm",
+        categoryLabel: "AI 與 LLM",
+        language: "Jupyter Notebook",
+        stars: 1,
+        forks: 33,
+        updated: "2026-11-05",
+        url: "https://github.com/shhuangmust/AI",
+        pagesUrl: null,
+        summary: "最核心的人工智慧與大型語言模型教學實作庫。從梯度下降、Keras、CNN/RNN/Autoencoder，一路涵蓋 Word2Vec、BERT、Transformers、OpenAI Chat、LangChain、RAG，以及 PEFT/LoRA 微調、量化、DeepSeek R1、MediaTek Breeze 7B 與 YouTube/MP4 字幕生成。",
+        tags: ["Keras", "BERT", "RAG", "LangChain", "PEFT / LoRA", "DeepSeek R1", "Breeze 7B"],
+        files: [
+          "1.Gradient_descent.ipynb", "2.Keras_Tutorial.ipynb", "4.keras_CNN_mnist.ipynb",
+          "7.RNN.ipynb", "8.MNIST_Autoencoder_Denoise.ipynb", "17.Bert.ipynb",
+          "18.OpenAI_Chat.ipynb", "Transformers.ipynb", "RAG.ipynb",
+          "langchain_RAG.ipynb", "PEFT_SFTTrainer.ipynb", "PEFT_Quantization.ipynb",
+          "Pipeline_with_Deepseek_R1.ipynb", "MTK__Breeze_7B_Instruct_v1_0.ipynb",
+          "Youtube_字幕產生_新版.ipynb", "Chat_with_local_LLM.ipynb"
+        ]
+      },
+      {
+        name: "HF_Space",
+        category: "agentic",
+        categoryLabel: "Agentic & 展示",
+        language: "HTML",
+        stars: 0,
+        forks: 0,
+        updated: "2026-07-09",
+        url: "https://github.com/shhuangmust/HF_Space",
+        pagesUrl: "https://shhuangmust.github.io/HF_Space/",
+        summary: "為 shhuangmust 的 Hugging Face Spaces 打造的 Glassmorphism 風格展示網頁，支援即時關鍵字搜尋、依 Gradio / Docker 類型篩選，並可透過 Modal 彈窗直接內嵌操作 7 個 AI 與聊天機器人應用。",
+        tags: ["Hugging Face", "Glassmorphism", "Gradio", "Docker", "互動展示"],
+        files: ["README.md", "index.html"]
+      },
+      {
+        name: "AgentCoding",
+        category: "agentic",
+        categoryLabel: "Agentic & 展示",
+        language: "HTML",
+        stars: 0,
+        forks: 0,
+        updated: "2026-06-22",
+        url: "https://github.com/shhuangmust/AgentCoding",
+        pagesUrl: "https://shhuangmust.github.io/AgentCoding/index.html",
+        summary: "使用 Antigravity IDE 進行 Agentic Coding 開發的多版本 GitHub 介紹頁展示庫，收錄 Tailwind CSS 版、UI-UX-PRO-MAX 版與動態切換色彩主題等不同風格實作。",
+        tags: ["Antigravity IDE", "Tailwind CSS", "UI/UX", "多主題切換"],
+        files: ["README.md", "index.html", "index1.html", "index2.html", "index3.html", ".gitignore"]
+      },
+      {
+        name: "php",
+        category: "web",
+        categoryLabel: "網頁與後端",
+        language: "PHP",
+        stars: 0,
+        forks: 19,
+        updated: "2026-06-22",
+        url: "https://github.com/shhuangmust/php",
+        pagesUrl: null,
+        summary: "PHP 與 MySQL 後端網頁開發完整課程範例。涵蓋表單處理、Session 登入驗證、網頁計數器、使用者管理 CRUD、公告欄系統（IMMUST 範例）與資料庫結構匯入。",
+        tags: ["PHP", "MySQL", "Session", "CRUD", "公告欄系統"],
+        files: [
+          "0.test.php", "4.mydb.php", "8.counter.php", "10.login.php",
+          "11.bulletin.php", "14.user_add_form.php", "18.user.php",
+          "22.bulletin_add_form.php", "29.immust.html", "31.immust_bulletin.php",
+          "mydb.sql", "README.md"
+        ]
+      },
+      {
+        name: "Agentic-Coding",
+        category: "agentic",
+        categoryLabel: "Agentic & 展示",
+        language: "HTML",
+        stars: 0,
+        forks: 0,
+        updated: "2026-05-31",
+        url: "https://github.com/shhuangmust/Agentic-Coding",
+        pagesUrl: null,
+        summary: "完整記錄 AI Agent 協作開發流程的專案，包含系統規範（Claude.md、GEMINI.md）、實作計畫（implementation_plan.md）、任務清單與成果驗收（Walkthrough.md），並實作一款可遊玩的俄羅斯方塊網頁遊戲。",
+        tags: ["Agentic Workflow", "Claude.md", "GEMINI.md", "Tetris 遊戲"],
+        files: [
+          "Claude.md", "GEMINI.md", "implementation_plan.md",
+          "task.md", "Walkthrough.md", "index.html",
+          "tetris_demo.webp", "tetris_gameplay_finished.png"
+        ]
+      },
+      {
+        name: "AgentCodingtest",
+        category: "agentic",
+        categoryLabel: "Agentic & 展示",
+        language: "HTML",
+        stars: 0,
+        forks: 0,
+        updated: "2026-05-22",
+        url: "https://github.com/shhuangmust/AgentCodingtest",
+        pagesUrl: "https://shhuangmust.github.io/AgentCodingtest/",
+        summary: "Agentic Coding 前端設計系統（design-system）與多頁面版型測試專案，包含 index.html、index1.html 與 index2.html 等不同視覺佈局實驗。",
+        tags: ["Design System", "HTML", "UI 實驗", "GitHub Pages"],
+        files: ["design-system (dir)", "index.html", "index1.html", "index2.html", ".gitignore"]
+      },
+      {
+        name: "MachineLearning",
+        category: "ml-data",
+        categoryLabel: "機器學習與大數據",
+        language: "Jupyter Notebook",
+        stars: 0,
+        forks: 3,
+        updated: "2026-05-22",
+        url: "https://github.com/shhuangmust/MachineLearning",
+        pagesUrl: null,
+        summary: "機器學習經典演算法與實戰教材，涵蓋線性迴歸、邏輯斯迴歸、決策樹、隨機森林、SVM、Naive Bayes、K-Means、EM 演算法與 AutoML，並附帶 Iris、Boston、Adult、MNIST 等資料集與期中/期末報告範例。",
+        tags: ["Scikit-learn", "SVM", "RandomForest", "K-Means", "AutoML"],
+        files: [
+          "LinearRegression.ipynb", "LogisticRegression.ipynb", "DecisionTree.ipynb",
+          "RandomForest.ipynb", "SVM.ipynb", "NaiveBayesian.ipynb",
+          "KMeans.ipynb", "EM.ipynb", "AutoML.ipynb", "final.ipynb",
+          "期中報告範例 (dir)", "期末報告範例 (dir)"
+        ]
+      },
+      {
+        name: "LLM",
+        category: "ai-llm",
+        categoryLabel: "AI 與 LLM",
+        language: "Jupyter Notebook",
+        stars: 0,
+        forks: 0,
+        updated: "2026-02-23",
+        url: "https://github.com/shhuangmust/LLM",
+        pagesUrl: null,
+        summary: "大型語言模型與深度學習序列建模專題實作，收錄 RNN 時間序列股價預測（Google Stock Price）與 MNIST Autoencoder 影像去噪實作練習。",
+        tags: ["RNN", "Autoencoder", "時間序列預測", "深度學習"],
+        files: [
+          "1_RNN.ipynb", "2_MNIST_Autoencoder_Denoise.ipynb",
+          "Google_Stock_Price_Train.csv", "Google_Stock_Price_Test.csv"
+        ]
+      },
+      {
+        name: "html",
+        category: "web",
+        categoryLabel: "網頁與後端",
+        language: "HTML",
+        stars: 0,
+        forks: 13,
+        updated: "2025-12-10",
+        url: "https://github.com/shhuangmust/html",
+        pagesUrl: null,
+        summary: "循序漸進的 HTML5 與 CSS3 前端網頁設計課程教材。從第 1 課基礎標籤、表格表單、文字與區塊排版（Padding / Margin / Display），到實戰切版（導覽列、輪播 Slider、師資區塊與 IMMUST 完整官網）。",
+        tags: ["HTML5", "CSS3", "網頁切版", "IMMUST 官網實作"],
+        files: [
+          "1.我的第一個網頁.html", "10.css.html", "14.登入.html",
+          "29.border.html", "33.div.html", "37.div-slider.html",
+          "immust_0_template.html", "immust_2_nav.html", "immust_5_faculty.html",
+          "final.html", "import.css"
+        ]
+      },
+      {
+        name: "HD",
+        category: "web",
+        categoryLabel: "網頁與後端",
+        language: "HTML",
+        stars: 0,
+        forks: 0,
+        updated: "2024-06-04",
+        url: "https://github.com/shhuangmust/HD",
+        pagesUrl: null,
+        summary: "基礎 HTML 網頁入門測試儲存庫，內含 Helloworld.html 基礎範例頁面。",
+        tags: ["HTML", "入門練習"],
+        files: ["Helloworld.html"]
+      },
+      {
+        name: "CloudComputing",
+        category: "cloud-tools",
+        categoryLabel: "雲端與工具",
+        language: "Markdown / Config",
+        stars: 0,
+        forks: 0,
+        updated: "2023-06-30",
+        url: "https://github.com/shhuangmust/CloudComputing",
+        pagesUrl: null,
+        summary: "雲端運算容器化服務部署練習，使用 docker-compose.yml 定義與編排多容器應用環境。",
+        tags: ["Docker Compose", "容器化", "雲端運算"],
+        files: ["docker-compose.yml"]
+      },
+      {
+        name: "HackMD",
+        category: "cloud-tools",
+        categoryLabel: "雲端與工具",
+        language: "HTML",
+        stars: 0,
+        forks: 0,
+        updated: "2023-05-26",
+        url: "https://github.com/shhuangmust/HackMD",
+        pagesUrl: null,
+        summary: "HackMD 雲端協作文件平台與 Markdown 語法教學課程儲存庫，涵蓋筆記發佈、色塊強調、網際網路實務筆記及與 GitHub 的整合應用。",
+        tags: ["HackMD", "Markdown", "雲端協作", "課程講義"],
+        files: ["README.md", "Github.md", "網際網路實務筆記.md", "Helloworld.html"]
+      },
+      {
+        name: "Hello_world",
+        category: "web",
+        categoryLabel: "網頁與後端",
+        language: "HTML",
+        stars: 0,
+        forks: 15,
+        updated: "2023-05-12",
+        url: "https://github.com/shhuangmust/Hello_world",
+        pagesUrl: null,
+        summary: "「我的第一個儲存庫練習」—— 用於示範 GitHub 建立儲存庫、版本提交與第一個 HTML 網頁（Helloworld.html）的課堂入門範例。",
+        tags: ["GitHub 入門", "Hello World", "教學示範"],
+        files: ["Helloworld.html"]
+      },
+      {
+        name: "bigdata",
+        category: "ml-data",
+        categoryLabel: "機器學習與大數據",
+        language: "Shell",
+        stars: 0,
+        forks: 2,
+        updated: "2023-01-31",
+        url: "https://github.com/shhuangmust/bigdata",
+        pagesUrl: null,
+        summary: "大數據處理與自動化維運實作庫，包含 Hadoop WordCount、美國航班（flight2008.sh）與計程車（taxi.sh）巨量資料處理腳本，以及 Ansible 自動化部署（YAML Playbooks）與 Docker Compose 環境建置。",
+        tags: ["Big Data", "Shell", "Ansible", "Docker Compose", "WordCount"],
+        files: [
+          "flight2008.sh", "taxi.sh", "run-wordcount1.sh", "2022-06.csv",
+          "ansible.cfg", "inventory", "docker-compose.yml", "demo3.yaml",
+          "project01 (dir)"
+        ]
+      },
+      {
+        name: "NLP",
+        category: "ai-llm",
+        categoryLabel: "AI 與 LLM",
+        language: "Markdown / Config",
+        stars: 0,
+        forks: 0,
+        updated: "2022-06-09",
+        url: "https://github.com/shhuangmust/NLP",
+        pagesUrl: null,
+        summary: "自然語言處理（NLP）預訓練模型理論與架構講義，系統化整理詞向量（Word2Vec）、神經網路語言模型（NNLM）、自注意力機制（Self-Attention）、Transformer 與 BERT 核心原理。",
+        tags: ["NLP", "Word2Vec", "Self-Attention", "Transformer", "BERT"],
+        files: ["README.md"]
+      },
+      {
+        name: "github",
+        category: "cloud-tools",
+        categoryLabel: "雲端與工具",
+        language: "Markdown / Config",
+        stars: 0,
+        forks: 0,
+        updated: "2022-06-08",
+        url: "https://github.com/shhuangmust/github",
+        pagesUrl: null,
+        summary: "Git 與 GitHub 雲端版本控制實務課程教材，完整收錄 Git 簡介、程式儲存庫管理、檔案上下傳、版本控制、Issues 追蹤與 HackMD 連動教學講義。",
+        tags: ["Git", "GitHub", "版本控制", "Issues", "教學講義"],
+        files: ["README.md"]
+      },
+      {
+        name: "python",
+        category: "cloud-tools",
+        categoryLabel: "雲端與工具",
+        language: "Jupyter Notebook",
+        stars: 0,
+        forks: 22,
+        updated: "2022-03-14",
+        url: "https://github.com/shhuangmust/python",
+        pagesUrl: null,
+        summary: "Python 程式設計入門與進階課程教材（Chap0 至 Chap7），同時收錄 Microsoft 98-381 Python 國際認證檢定練習題庫與解析。",
+        tags: ["Python", "基礎語法", "98-381 認證", "Jupyter"],
+        files: [
+          "Chap0.ipynb", "Chap1.ipynb", "Chap2.ipynb", "Chap3.ipynb",
+          "Chap4.ipynb", "Chap5.ipynb", "Chap6.ipynb", "Chap7.ipynb",
+          "98_381.ipynb", "98_381_題目版本.ipynb"
+        ]
+      },
+      {
+        name: "opencv",
+        category: "cv",
+        categoryLabel: "電腦視覺",
+        language: "Jupyter Notebook",
+        stars: 0,
+        forks: 0,
+        updated: "2021-10-20",
+        url: "https://github.com/shhuangmust/opencv",
+        pagesUrl: null,
+        summary: "OpenCV 電腦視覺與影像處理實戰課程，涵蓋 Numpy 影像矩陣、逐位元邏輯運算、色彩空間、二值化、形態學（侵蝕/膨脹/開閉運算）、Canny 邊緣偵測、輪廓分析、Haar/SSD 人臉偵測、車牌辨識與 Keras CNN 整合。",
+        tags: ["OpenCV", "影像處理", "人臉偵測", "車牌辨識", "Canny"],
+        files: [
+          "2.Numpy_Basic.ipynb", "4.Opencv_Bitwise_Operations.ipynb",
+          "9.Opencv_Morphing.ipynb", "10.Opencv_Canny.ipynb",
+          "13.Opencv_Haar_Cascade.ipynb", "14.face_detection.ipynb",
+          "15.車牌辨識.ipynb", "18.MNIST_CNN.ipynb", "README.md"
+        ]
+      },
+      {
+        name: "Detectron2",
+        category: "cv",
+        categoryLabel: "電腦視覺",
+        language: "Jupyter Notebook",
+        stars: 0,
+        forks: 1,
+        updated: "2020-12-18",
+        url: "https://github.com/shhuangmust/Detectron2",
+        pagesUrl: null,
+        summary: "基於 Facebook AI Detectron2 框架的物件偵測與實例分割實戰，包含 Mask R-CNN / Faster R-CNN 氣球偵測、影片即時推論以及客製化資料集訓練流程。",
+        tags: ["Detectron2", "Mask R-CNN", "物件偵測", "實例分割"],
+        files: [
+          "detectron2_balloon.ipynb", "detectron2_must.ipynb",
+          "detectron2_video.ipynb",
+          "mask_jpg_video_fastrcnn_training_inference_mask853.ipynb"
+        ]
+      }
+    ];
+
+    const SVG_STAR = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    const SVG_FORK = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><circle cx="18" cy="6" r="3"/><path d="M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9"/><path d="M12 12v3"/></svg>`;
+    const SVG_CLOCK = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>`;
+    const SVG_FOLDER = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>`;
+    const SVG_EXT = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
+
+    const gridEl = document.getElementById("repoGrid");
+    const searchInput = document.getElementById("searchInput");
+    const sortSelect = document.getElementById("sortSelect");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const resultCount = document.getElementById("resultCount");
+
+    const modal = document.getElementById("detailModal");
+    const modalClose = document.getElementById("modalClose");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalTags = document.getElementById("modalTags");
+    const modalFiles = document.getElementById("modalFiles");
+    const modalActions = document.getElementById("modalActions");
+
+    let activeCategory = "all";
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderRepos() {
+      const query = searchInput.value.trim().toLowerCase();
+      const sortBy = sortSelect.value;
+
+      const filtered = REPOS.filter((repo) => {
+        const matchCat = activeCategory === "all" || repo.category === activeCategory;
+        if (!matchCat) return false;
+        if (!query) return true;
+        const haystack = [
+          repo.name,
+          repo.summary,
+          repo.language,
+          repo.categoryLabel,
+          ...repo.tags,
+          ...repo.files
+        ].join(" ").toLowerCase();
+        return haystack.includes(query);
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === "forks") return b.forks - a.forks || b.updated.localeCompare(a.updated);
+        if (sortBy === "name") return a.name.localeCompare(b.name);
+        return b.updated.localeCompare(a.updated);
+      });
+
+      resultCount.textContent = `顯示 ${filtered.length} / ${REPOS.length} 個儲存庫`;
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<div class="empty-state">找不到符合「<strong>${escapeHtml(searchInput.value)}</strong>」的儲存庫，請嘗試其他關鍵字或切換分類。</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map((repo) => {
+        const dotColor = LANG_COLORS[repo.language] || "#64748b";
+        const iconSvg = CATEGORY_ICONS[repo.category] || CATEGORY_ICONS["web"];
+        return `
+          <article class="repo-card">
+            <div>
+              <div class="repo-header">
+                <div class="repo-title-wrap">
+                  <div class="repo-icon" aria-hidden="true">${iconSvg}</div>
+                  <a class="repo-name" href="${repo.url}" target="_blank" rel="noopener noreferrer">${repo.name}</a>
+                </div>
+                <span class="category-badge">${repo.categoryLabel}</span>
+              </div>
+              <p class="repo-summary">${repo.summary}</p>
+              <div class="repo-tags">
+                ${repo.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("")}
+              </div>
+            </div>
+
+            <div>
+              <div class="repo-meta">
+                <span class="meta-item"><span class="lang-dot" style="background:${dotColor}"></span>${repo.language}</span>
+                <span class="meta-item">${SVG_STAR} ${repo.stars}</span>
+                <span class="meta-item">${SVG_FORK} ${repo.forks}</span>
+                <span class="meta-item">${SVG_CLOCK} ${repo.updated}</span>
+              </div>
+              <div class="repo-actions">
+                <a class="btn btn-sm btn-primary" href="${repo.url}" target="_blank" rel="noopener noreferrer">GitHub ${SVG_EXT}</a>
+                ${repo.pagesUrl ? `<a class="btn btn-sm btn-pages" href="${repo.pagesUrl}" target="_blank" rel="noopener noreferrer">Pages 預覽 ${SVG_EXT}</a>` : ""}
+                <button class="btn btn-sm" type="button" onclick="openModal('${repo.name}')">${SVG_FOLDER} 檔案結構</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function openModal(repoName) {
+      const repo = REPOS.find((r) => r.name === repoName);
+      if (!repo) return;
+
+      modalCategory.textContent = `${repo.categoryLabel} · ${repo.language}`;
+      modalTitle.textContent = repo.name;
+      modalDesc.textContent = repo.summary;
+      modalTags.innerHTML = repo.tags.map((t) => `<span class="tag">${escapeHtml(t)}</span>`).join("");
+      modalFiles.innerHTML = repo.files.map((f) => `<div class="file-item" title="${escapeHtml(f)}">${escapeHtml(f)}</div>`).join("");
+      modalActions.innerHTML = `
+        <a class="btn btn-primary" href="${repo.url}" target="_blank" rel="noopener noreferrer">前往 GitHub 儲存庫 ${SVG_EXT}</a>
+        ${repo.pagesUrl ? `<a class="btn btn-pages" href="${repo.pagesUrl}" target="_blank" rel="noopener noreferrer">開啟 GitHub Pages ${SVG_EXT}</a>` : ""}
+      `;
+      modal.classList.add("open");
+    }
+
+    function closeModal() {
+      modal.classList.remove("open");
+    }
+
+    categoryTabs.addEventListener("click", (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      categoryTabs.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      activeCategory = btn.dataset.category;
+      renderRepos();
+    });
+
+    searchInput.addEventListener("input", renderRepos);
+    sortSelect.addEventListener("change", renderRepos);
+    modalClose.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    renderRepos();
+  </script>
+</body>
+</html>
